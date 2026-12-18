@@ -60,7 +60,7 @@ class HomeController extends Controller
             'awards' => $awards,
             'offices' => $offices,
             'testimonials' => Testimonial::where('is_active', true)->with('project')->orderBy('order')->limit(6)->get(),
-            'clients' => Client::where('is_active', true)->orderBy('order')->get(),
+            'clients' => Client::with('media')->where('is_active', true)->orderBy('order')->get(),
             'latestPosts' => BlogPost::published()->with('category')->latest('published_at')->limit(3)->get(),
             'stats' => [
                 'years_experience' => Setting::get('years_experience', 15),

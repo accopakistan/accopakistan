@@ -1,0 +1,111 @@
+{
+  "settings": {
+    "pec_registration": "7659 C3",
+    "whatsapp_number": "+92 322 8000190",
+    "facebook_url": "https://www.facebook.com/accopakistan/"
+  },
+  "clients": [
+    {
+      "name": "Pakistan Tobacco Company",
+      "logo": "pakistan-tobacco-company.png"
+    },
+    {
+      "name": "Bata",
+      "logo": "bata.png"
+    },
+    {
+      "name": "Treet Group",
+      "logo": "treet-group.png"
+    },
+    {
+      "name": "Tapal",
+      "logo": "tapal.png"
+    },
+    {
+      "name": "Mezan Beverages",
+      "logo": "mezan-beverages.png"
+    },
+    {
+      "name": "Pakistan Aluminium Beverage Cans (PABC)",
+      "logo": "pakistan-aluminium-beverage-cans-pabc.png"
+    },
+    {
+      "name": "Atlas Power",
+      "logo": "atlas-power.png"
+    },
+    {
+      "name": "Savour Foods",
+      "logo": "savour-foods.png"
+    },
+    {
+      "name": "Venus Group of Companies",
+      "logo": "venus-group-of-companies.png"
+    },
+    {
+      "name": "Husein",
+      "logo": "husein.png"
+    },
+    {
+      "name": "dnata",
+      "logo": "dnata.png"
+    },
+    {
+      "name": "Descon",
+      "logo": "descon.png"
+    },
+    {
+      "name": "Alpine Industrialcon",
+      "logo": "alpine-industrialcon.png"
+    },
+    {
+      "name": "Diyar",
+      "logo": "diyar.png"
+    },
+    {
+      "name": "BUITMS",
+      "logo": "buitms.png"
+    }
+  ],
+  "faqs": [
+    {
+      "category": "Services",
+      "question": "How can I request a construction quotation from ACCO?",
+      "answer": "Share your project location, plot dimensions, approximate covered area, number of floors, the services you need, your preferred material specifications and any drawings you have. Our team will review the information and discuss the next steps for an estimate."
+    },
+    {
+      "category": "Services",
+      "question": "Can overseas Pakistanis work with ACCO?",
+      "answer": "Yes. We work with overseas Pakistanis in the UAE, UK, Saudi Arabia, Canada and the USA. We can discuss your project by WhatsApp, video call and email, and share drawings, estimates and progress updates remotely."
+    },
+    {
+      "category": "House Construction",
+      "question": "What is the difference between grey structure and turnkey construction?",
+      "answer": "Grey structure generally covers the main structural and masonry stages of a building. Turnkey construction covers a broader scope that may include finishing and building services. The exact inclusions depend on the contract, so always review the itemised scope."
+    },
+    {
+      "category": "House Construction",
+      "question": "What information is required to design a house?",
+      "answer": "Useful information includes plot dimensions, location, number of floors, family requirements, room preferences, parking needs, budget and any society regulations that apply. A site survey or additional documents may also be needed."
+    },
+    {
+      "category": "House Construction",
+      "question": "What affects the cost of building a house in Lahore?",
+      "answer": "Cost depends on covered area, number of floors, site conditions, structural design, material quality, labour, electrical and plumbing systems, finishing and the agreed scope of work. A reliable estimate is based on project-specific quantities, not on plot size alone."
+    },
+    {
+      "category": "Hospital Projects",
+      "question": "What information is needed before designing a hospital?",
+      "answer": "Useful information includes the site location, plot dimensions, land-use status, proposed bed capacity, departments, clinical services, equipment requirements, budget and expected schedule."
+    },
+    {
+      "category": "Hospital Projects",
+      "question": "What is a hospital feasibility study?",
+      "answer": "A feasibility study assesses whether a proposed healthcare facility is viable. It may examine market demand, clinical services, site suitability, capacity, development costs, operating requirements, regulations and financial assumptions."
+    },
+    {
+      "category": "Hospital Projects",
+      "question": "Can an existing building be converted into a hospital?",
+      "answer": "Potentially, but it needs a professional assessment first. Structural capacity, floor layouts, access, fire safety, ventilation, utilities, clinical workflows and approval requirements must all be checked before a conversion is considered feasible."
+    }
+  ]
+}

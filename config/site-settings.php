@@ -11,6 +11,7 @@ return [
         'mobile' => ['type' => 'string', 'label' => 'Mobile'],
         'email' => ['type' => 'string', 'label' => 'Email'],
         'address' => ['type' => 'text', 'label' => 'Address'],
+        'pec_registration' => ['type' => 'string', 'label' => 'PEC Registration Number'],
         'business_hours' => ['type' => 'string', 'label' => 'Business Hours', 'default' => 'Mon - Sat: 9:00 AM - 6:00 PM'],
         'google_map_embed' => ['type' => 'text', 'label' => 'Google Map Embed Code (paste the full <iframe> embed code from Google Maps)'],
         'footer_seo_text' => [
@@ -122,8 +123,8 @@ return [
         'value4_text' => ['type' => 'text', 'label' => 'Value 4 Text', 'default' => 'We see every client relationship as multi-decade, not single-project. That means honest advice, even when it costs us a change order.'],
     ],
     'story' => [
-        'story1_year' => ['type' => 'string', 'label' => 'Milestone 1 Year', 'default' => '2009'],
-        'story1_text' => ['type' => 'text', 'label' => 'Milestone 1 Text', 'default' => 'ACCO Private Limited is founded in Rawalpindi with a small structural engineering practice serving local residential clients.'],
+        'story1_year' => ['type' => 'string', 'label' => 'Milestone 1 Year', 'default' => '2004'],
+        'story1_text' => ['type' => 'text', 'label' => 'Milestone 1 Text', 'default' => 'ACCO Private Limited is registered, starting in Rawalpindi with a small structural engineering practice serving local residential clients.'],
         'story2_year' => ['type' => 'string', 'label' => 'Milestone 2 Year', 'default' => '2013'],
         'story2_text' => ['type' => 'text', 'label' => 'Milestone 2 Text', 'default' => 'We open our first architecture studio and win our first commercial mandate: a five-storey mixed-use tower in Lahore.'],
         'story3_year' => ['type' => 'string', 'label' => 'Milestone 3 Year', 'default' => '2016'],
@@ -157,7 +158,7 @@ return [
     ],
     'global_presence' => [
         'office1_city' => ['type' => 'string', 'label' => 'Office 1 City', 'default' => 'Rawalpindi'],
-        'office1_text' => ['type' => 'text', 'label' => 'Office 1 Description', 'default' => 'Head office and design studio, serving Rawalpindi and Islamabad since 2009.'],
+        'office1_text' => ['type' => 'text', 'label' => 'Office 1 Description', 'default' => 'Head office and design studio, serving Rawalpindi and Islamabad since 2004.'],
         'office2_city' => ['type' => 'string', 'label' => 'Office 2 City', 'default' => 'Lahore'],
         'office2_text' => ['type' => 'text', 'label' => 'Office 2 Description', 'default' => 'Regional studio covering commercial and healthcare projects across Punjab.'],
         'office3_city' => ['type' => 'string', 'label' => 'Office 3 City', 'default' => 'Karachi'],

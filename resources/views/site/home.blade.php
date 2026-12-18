@@ -410,10 +410,14 @@
     @if ($clients->isNotEmpty())
         <section class="section section--tight" style="background:var(--bg-alt);">
             <div class="container">
-                <div class="eyebrow reveal-up" style="justify-content:center;">{{ __('Trusted By') }}</div>
+                <div class="eyebrow reveal-up" style="justify-content:center;">{{ __('Our Clients') }}</div>
                 <div class="client-row reveal-up" style="margin-top:2rem;">
                     @foreach ($clients as $client)
-                        <span class="client-mark">{{ $client->name }}</span>
+                        @if ($client->logoUrl())
+                            <img src="{{ $client->logoUrl() }}" alt="{{ $client->name }}" title="{{ $client->name }}" loading="lazy" style="height:4rem;width:7.5rem;object-fit:contain;">
+                        @else
+                            <span class="client-mark">{{ $client->name }}</span>
+                        @endif
                     @endforeach
                 </div>
             </div>

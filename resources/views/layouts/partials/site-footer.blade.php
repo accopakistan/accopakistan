@@ -93,6 +93,7 @@
                     @if ($address)<li>{{ $address }}</li>@endif
                     @if ($phone)<li><a href="tel:{{ preg_replace('/\s+/', '', $phone) }}">{{ __('UAN') }}: {{ $phone }}</a></li>@endif
                     @if ($mobile)<li><a href="tel:{{ preg_replace('/\s+/', '', $mobile) }}">{{ __('Mobile') }}: {{ $mobile }}</a></li>@endif
+                    @if ($pec = \App\Models\Setting::get('pec_registration'))<li>{{ __('PEC Registration') }}: {{ $pec }}</li>@endif
                     @if ($email)<li><a href="mailto:{{ $email }}">{{ $email }}</a></li>@endif
                 </ul>
             </div>
