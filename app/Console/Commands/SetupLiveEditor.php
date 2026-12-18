@@ -54,6 +54,7 @@ class SetupLiveEditor extends Command
             $this->call('view:clear');
             $this->call('migrate', ['--force' => true]);
             $this->createKeys();
+            $this->turnOffDebug();
         }
 
         $admins = User::permission('live_editor.use')->where('is_active', true)->count();
@@ -80,6 +81,23 @@ class SetupLiveEditor extends Command
         }
 
         return in_array(false, $checks, true) ? self::FAILURE : self::SUCCESS;
+    }
+
+    /** Error pages of a public site must not show code, queries or settings. */
+    private function turnOffDebug(): void
+    {
+        $file = $this->laravel->environmentFilePath();
+
+        if (! config('app.debug') || ! str_starts_with((string) config('app.url'), 'https://') || ! is_writable($file)) {
+            return;
+        }
+
+        $updated = preg_replace('/^APP_DEBUG=.*$/m', 'APP_DEBUG=false', File::get($file), 1, $count);
+        if ($count === 1) {
+            File::replace($file, $updated);
+            config(['app.debug' => false]);
+            $this->info('Debug mode switched off in .env.');
+        }
     }
 
     private function createKeys(): void
