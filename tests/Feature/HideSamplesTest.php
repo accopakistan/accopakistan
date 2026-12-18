@@ -3,6 +3,7 @@
 use App\Models\BlogPost;
 use App\Models\LiveChange;
 use App\Models\Project;
+use App\Models\Service;
 use App\Models\Setting;
 use App\Models\TeamMember;
 use App\Models\Testimonial;
@@ -48,4 +49,20 @@ test('the homepage leaves out the awards figure when it is zero', function () {
     $this->get('/')->assertSee('Awards Won');
     Setting::set('awards_won', '0', 'homepage', 'integer');
     $this->get('/')->assertOk()->assertDontSee('Awards Won')->assertSee('Happy Clients');
+});
+
+test('sample claims are reworded and localhost links repaired', function () {
+    $this->seed([RolePermissionSeeder::class, DefaultSettingsSeeder::class]);
+    User::factory()->create(['is_active' => true])->assignRole('Super Admin');
+    $service = Service::create(['title' => 'S', 'slug' => 's', 'status' => 'published',
+        'content' => '<p>See our <a href="http://localhost/ACCOPakistan/public/projects">projects page</a> or <a href="http://localhost/ACCOPakistan/public">home</a>, <a href="http://localhost:8000/about">about</a>. <a href="https://www.pec.org.pk/">PEC</a></p>',
+        'faqs' => [['question' => 'Q', 'answer' => 'It varies by project size, but our larger commercial projects have involved coordinating over 40 subcontractors across structure, facade, and MEP fit-out under a single point of accountability.']]]);
+    $service->saveSeo(['title' => 'S', 'schema_json' => ['url' => 'http://localhost/ACCOPakistan/public/services/s', 'provider' => ['url' => 'http://localhost/ACCOPakistan/public']]]);
+    config(['app.url' => 'https://accopakistan.com/']);
+
+    $this->artisan('site:hide-samples --apply')->assertSuccessful();
+    $service->refresh();
+    expect($service->content)->toBe('<p>See our <a href="/projects">projects page</a> or <a href="/">home</a>, <a href="/about">about</a>. <a href="https://www.pec.org.pk/">PEC</a></p>');
+    expect($service->faqs[0]['answer'])->not->toContain('40 subcontractors')->toStartWith('It varies by project size');
+    expect($service->seo()->first()->schema_json)->toBe(['url' => 'https://accopakistan.com/services/s', 'provider' => ['url' => 'https://accopakistan.com']]);
 });
