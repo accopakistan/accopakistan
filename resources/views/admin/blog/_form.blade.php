@@ -84,6 +84,7 @@
                         :value="old('published_at', isset($post->published_at) ? $post->published_at?->format('Y-m-d\TH:i') : '')" />
                 </div>
                 <div class="form-check">
+                    <input type="hidden" name="is_featured" value="0">
                     <input class="form-check-input" type="checkbox" name="is_featured" id="is_featured" value="1" @checked(old('is_featured', $post->is_featured ?? false))>
                     <label class="form-check-label" for="is_featured">{{ __('Featured') }}</label>
                 </div>

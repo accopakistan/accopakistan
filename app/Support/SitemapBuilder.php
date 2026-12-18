@@ -1,35 +1,17 @@
 <?php
 
-namespace App\Console\Commands;
+namespace App\Support;
 
 use App\Models\BlogPost;
 use App\Models\Page;
 use App\Models\Project;
 use App\Models\Service;
-use Illuminate\Console\Command;
 use Spatie\Sitemap\Sitemap;
 use Spatie\Sitemap\Tags\Url;
 
-class GenerateSitemap extends Command
+class SitemapBuilder
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'app:generate-sitemap';
-
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Generate the public XML sitemap from static routes and CMS content';
-
-    /**
-     * Execute the console command.
-     */
-    public function handle(): int
+    public function build(): Sitemap
     {
         $sitemap = Sitemap::create();
 
@@ -82,10 +64,6 @@ class GenerateSitemap extends Command
             );
         });
 
-        $sitemap->writeToFile(public_path('sitemap.xml'));
-
-        $this->info('Sitemap generated at public/sitemap.xml with '.count($sitemap->getTags()).' URLs.');
-
-        return self::SUCCESS;
+        return $sitemap;
     }
 }

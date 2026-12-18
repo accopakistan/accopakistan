@@ -80,6 +80,7 @@
                 </div>
 
                 <div class="form-check">
+                    <input type="hidden" name="is_homepage" value="0">
                     <input class="form-check-input" type="checkbox" name="is_homepage" id="is_homepage" value="1" @checked(old('is_homepage', $page->is_homepage ?? false))>
                     <label class="form-check-label" for="is_homepage">{{ __('Set as homepage') }}</label>
                 </div>

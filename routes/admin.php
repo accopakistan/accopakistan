@@ -192,10 +192,6 @@ Route::middleware('permission:leads.manage')->group(function () {
 Route::middleware('permission:seo.view')->group(function () {
     Route::get('/seo', [SeoToolsController::class, 'index'])->name('seo.index');
 });
-Route::middleware('permission:sitemap.manage')->group(function () {
-    Route::post('/seo/sitemap/regenerate', [SeoToolsController::class, 'regenerateSitemap'])->name('seo.sitemap.regenerate');
-});
-
 // Redirects
 Route::middleware('permission:redirects.view')->group(function () {
     Route::get('/redirects', [RedirectController::class, 'index'])->name('redirects.index');

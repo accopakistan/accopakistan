@@ -89,6 +89,7 @@
                     <x-text-input id="order" name="order" type="number" :value="old('order', $service->order ?? 0)" />
                 </div>
                 <div class="form-check">
+                    <input type="hidden" name="is_featured" value="0">
                     <input class="form-check-input" type="checkbox" name="is_featured" id="is_featured" value="1" @checked(old('is_featured', $service->is_featured ?? false))>
                     <label class="form-check-label" for="is_featured">{{ __('Featured') }}</label>
                 </div>

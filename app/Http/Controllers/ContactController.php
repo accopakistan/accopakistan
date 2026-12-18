@@ -36,7 +36,9 @@ class ContactController extends Controller
         $notifyEmail = Setting::get('email');
 
         if ($notifyEmail) {
-            Mail::to($notifyEmail)->send(new NewLeadNotification($lead));
+            // After the response, so the visitor never waits for the mail server. The
+            // lead is already saved, so a mail problem is logged, not shown to them.
+            defer(fn () => rescue(fn () => Mail::to($notifyEmail)->send(new NewLeadNotification($lead))));
         }
 
         return back()->with('status', __('Thank you for reaching out. We will get back to you shortly.'));

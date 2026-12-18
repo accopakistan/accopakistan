@@ -7,4 +7,11 @@
         @method('put')
         @include('admin.projects._form')
     </form>
+
+    @foreach ($project->getMedia('gallery') as $media)
+        <form id="remove-gallery-{{ $media->id }}" action="{{ route('admin.projects.gallery.destroy', [$project, $media->id]) }}" method="POST" onsubmit="return confirm('{{ __('Remove this image from the gallery?') }}')">
+            @csrf
+            @method('delete')
+        </form>
+    @endforeach
 </x-admin-layout>

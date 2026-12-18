@@ -14,20 +14,9 @@
                 <div class="card-body p-4">
                     <div class="icon-tile mb-3"><i class="bi bi-diagram-3"></i></div>
                     <h2 class="h5 fw-semibold">{{ __('XML Sitemap') }}</h2>
-                    @if ($sitemapExists)
-                        <p class="text-muted small mb-1">{{ __('Contains :count URLs.', ['count' => $sitemapUrlCount]) }}</p>
-                        <p class="text-muted small">{{ __('Last generated :time.', ['time' => \Illuminate\Support\Carbon::createFromTimestamp($sitemapGeneratedAt)->diffForHumans()]) }}</p>
-                        <a href="{{ url('/sitemap.xml') }}" target="_blank" class="btn btn-sm btn-outline-secondary">{{ __('View Sitemap') }}</a>
-                    @else
-                        <p class="text-muted small">{{ __('No sitemap has been generated yet.') }}</p>
-                    @endif
-
-                    <form action="{{ route('admin.seo.sitemap.regenerate') }}" method="POST" class="mt-3">
-                        @csrf
-                        <button type="submit" class="btn btn-sm btn-primary">
-                            <i class="bi bi-arrow-clockwise"></i> {{ __('Regenerate Sitemap') }}
-                        </button>
-                    </form>
+                    <p class="text-muted small mb-1">{{ __('Contains :count URLs.', ['count' => $sitemapUrlCount]) }}</p>
+                    <p class="text-muted small">{{ __('Always up to date. It is built from your published content.') }}</p>
+                    <a href="{{ route('sitemap') }}" target="_blank" class="btn btn-sm btn-outline-secondary">{{ __('View Sitemap') }}</a>
                 </div>
             </div>
         </div>

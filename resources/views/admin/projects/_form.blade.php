@@ -107,6 +107,7 @@
                     <x-text-input id="order" name="order" type="number" :value="old('order', $project->order ?? 0)" />
                 </div>
                 <div class="form-check">
+                    <input type="hidden" name="is_featured" value="0">
                     <input class="form-check-input" type="checkbox" name="is_featured" id="is_featured" value="1" @checked(old('is_featured', $project->is_featured ?? false))>
                     <label class="form-check-label" for="is_featured">{{ __('Featured') }}</label>
                 </div>
@@ -133,10 +134,8 @@
                         @foreach ($project->getMedia('gallery') as $media)
                             <div class="position-relative">
                                 <img src="{{ $media->getUrl() }}" style="width: 4rem; height: 4rem; object-fit: cover;" class="rounded border">
-                                <form action="{{ route('admin.projects.gallery.destroy', [$project, $media->id]) }}" method="POST" class="position-absolute top-0 end-0">
-                                    @csrf @method('delete')
-                                    <button type="submit" class="btn btn-sm btn-danger py-0 px-1" style="font-size: 0.65rem;">&times;</button>
-                                </form>
+                                {{-- Belongs to a separate form in edit.blade.php: forms cannot be nested. --}}
+                                <button type="submit" form="remove-gallery-{{ $media->id }}" class="btn btn-sm btn-danger py-0 px-1 position-absolute top-0 end-0" style="font-size: 0.65rem;" title="{{ __('Remove this image') }}" aria-label="{{ __('Remove this image') }}">&times;</button>
                             </div>
                         @endforeach
                     </div>
