@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\JobApplicationController;
 use App\Http\Controllers\Admin\JobPostingController;
 use App\Http\Controllers\Admin\LeadController;
+use App\Http\Controllers\Admin\LiveChangeController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\NotFoundLogController;
@@ -219,6 +220,18 @@ Route::middleware('permission:backups.manage')->group(function () {
     Route::post('/backups/run', [BackupController::class, 'run'])->name('backups.run');
     Route::delete('/backups', [BackupController::class, 'destroy'])->name('backups.destroy');
 });
+
+// Changes made through Claude
+Route::middleware('permission:live_editor.approve')->controller(LiveChangeController::class)
+    ->prefix('live-changes')->name('live-changes.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/disconnect', 'disconnect')->name('disconnect');
+        Route::get('/{change}', 'show')->whereNumber('change')->name('show');
+        Route::get('/{change}/preview', 'preview')->name('preview');
+        Route::post('/{change}/approve', 'approve')->name('approve');
+        Route::post('/{change}/reject', 'reject')->name('reject');
+        Route::post('/{change}/undo', 'undo')->name('undo');
+    });
 
 // AI Assistant
 Route::middleware('permission:ai_assistant.view')->group(function () {

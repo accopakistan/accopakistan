@@ -133,6 +133,11 @@
             </a>
         @endcan
 
+        @can('live_editor.approve')
+            <a href="{{ route('admin.live-changes.index') }}" class="nav-link {{ request()->routeIs('admin.live-changes.*') ? 'active' : '' }}">
+                <i class="bi bi-check2-square"></i> {{ __('Claude Changes') }}
+            </a>
+        @endcan
         @can('ai_assistant.view')
             <a href="{{ route('admin.ai-assistant.index') }}" class="nav-link {{ request()->routeIs('admin.ai-assistant.*') ? 'active' : '' }}">
                 <i class="bi bi-stars"></i> {{ __('AI Assistant') }}

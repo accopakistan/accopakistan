@@ -46,6 +46,7 @@ class RolePermissionSeeder extends Seeder
         'backups' => ['view', 'manage'],
         'logs' => ['view'],
         'ai_assistant' => ['view', 'use'],
+        'live_editor' => ['use', 'approve'],
     ];
 
     /**
@@ -112,7 +113,7 @@ class RolePermissionSeeder extends Seeder
         $administrator = Role::firstOrCreate(['name' => 'Administrator', 'guard_name' => 'web']);
         $administrator->syncPermissions(array_values(array_filter(
             $allPermissions,
-            fn (string $permission) => ! str_starts_with($permission, 'roles.')
+            fn (string $permission) => ! str_starts_with($permission, 'roles.') && ! str_starts_with($permission, 'live_editor.')
         )));
 
         foreach ($this->rolePermissions as $roleName => $permissions) {

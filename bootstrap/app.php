@@ -25,6 +25,9 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Claude needs a 401 answer to start signing in, never a redirect to the login page.
+        $exceptions->shouldRenderJsonWhen(fn (Request $request) => $request->is('mcp') || $request->expectsJson());
+
         $exceptions->render(function (NotFoundHttpException $e, Request $request) {
             \App\Support\NotFoundLogger::log($request);
         });

@@ -53,7 +53,12 @@ class SeoMeta extends Component
 
         $ogImage = $seo?->og_image ?: $featuredImage ?: Setting::get('default_og_image');
 
-        $this->ogImage = $ogImage ? (str_starts_with($ogImage, 'http') ? $ogImage : Storage::disk('public')->url($ogImage)) : null;
+        $this->ogImage = match (true) {
+            ! $ogImage => null,
+            str_starts_with($ogImage, 'http') => $ogImage,
+            str_starts_with($ogImage, '/') => url($ogImage),
+            default => url(Storage::disk('public')->url($ogImage)),
+        };
         $this->schemaJson = $seo?->schema_json;
     }
 

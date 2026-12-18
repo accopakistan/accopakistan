@@ -4,6 +4,9 @@ use App\Models\User;
 
 return [
 
+    // Public sign-up is off. New staff accounts are created by an administrator.
+    'registration_enabled' => (bool) env('REGISTRATION_ENABLED', false),
+
     /*
     |--------------------------------------------------------------------------
     | Authentication Defaults
@@ -40,6 +43,12 @@ return [
     'guards' => [
         'web' => [
             'driver' => 'session',
+            'provider' => 'users',
+        ],
+
+        // Used only by the Claude connection (routes/ai.php).
+        'api' => [
+            'driver' => 'passport',
             'provider' => 'users',
         ],
     ],

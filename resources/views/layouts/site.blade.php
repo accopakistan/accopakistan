@@ -12,6 +12,9 @@
         <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
         @vite(['resources/sass/public.scss', 'resources/js/public.js'])
+        @if (($liveCss = app(\App\LiveEditor\DesignStore::class)->cssForPage()) !== '')
+            <style id="live-css">{!! $liveCss !!}</style>
+        @endif
 
         @if ($gtmId = \App\Models\Setting::get('google_tag_manager_id'))
             <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{{ $gtmId }}');</script>
@@ -28,7 +31,7 @@
                 '@type' => 'Organization',
                 'name' => \App\Models\Setting::get('site_name', config('app.name')),
                 'url' => url('/'),
-                'logo' => \App\Models\Setting::get('logo_dark', \App\Models\Setting::get('logo')) ? \Illuminate\Support\Facades\Storage::disk('public')->url(\App\Models\Setting::get('logo_dark', \App\Models\Setting::get('logo'))) : null,
+                'logo' => \App\Models\Setting::get('logo_dark', \App\Models\Setting::get('logo')) ? url(\Illuminate\Support\Facades\Storage::disk('public')->url(\App\Models\Setting::get('logo_dark', \App\Models\Setting::get('logo')))) : null,
                 'telephone' => \App\Models\Setting::get('phone'),
                 'email' => \App\Models\Setting::get('email'),
                 'address' => \App\Models\Setting::get('address'),
