@@ -14,7 +14,7 @@ class ProjectController extends Controller
 {
     public function index(): View
     {
-        $projects = Project::with('category')->orderBy('order')->paginate(15);
+        $projects = Project::with('category')->newestFirst()->paginate(15);
         $categories = ProjectCategory::orderBy('name')->get();
 
         return view('admin.projects.index', compact('projects', 'categories'));

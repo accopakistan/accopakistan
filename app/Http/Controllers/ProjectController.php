@@ -14,7 +14,7 @@ class ProjectController extends Controller
         $projects = Project::published()
             ->when($request->filled('category'), fn ($q) => $q->whereHas('category', fn ($c) => $c->where('slug', $request->string('category'))))
             ->with('category')
-            ->orderBy('order')
+            ->newestFirst()
             ->paginate(9)
             ->withQueryString();
 

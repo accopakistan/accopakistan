@@ -67,6 +67,12 @@ class Project extends Model implements HasMedia
         return $query->where('status', 'published');
     }
 
+    /** By completion date; undated projects come last, and later additions win a tie. */
+    public function scopeNewestFirst(Builder $query): Builder
+    {
+        return $query->orderByDesc('completion_date')->orderByDesc('order')->orderByDesc('id');
+    }
+
     public function featuredImageUrl(): ?string
     {
         return $this->getFirstMediaUrl('featured_image') ?: null;
