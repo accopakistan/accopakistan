@@ -1,6 +1,8 @@
 <?php
 
+use App\Console\Commands\AddAnalyticsNotice;
 use App\Models\LiveChange;
+use App\Models\Setting;
 use App\Models\User;
 use Database\Seeders\RolePermissionSeeder;
 
@@ -21,4 +23,16 @@ test('the Google IDs reach every public page once, and only real IDs are accepte
         ->and(substr_count($html, "'dataLayer','GTM-ABC1234'"))->toBe(1)
         ->and(substr_count($html, 'ns.html?id=GTM-ABC1234'))->toBe(1);
     expect($this->get('/login')->getContent())->not->toContain('googletagmanager.com');
+});
+
+test('the analytics notice is added once and keeps the existing policy', function () {
+    $this->seed(RolePermissionSeeder::class);
+    User::factory()->create(['is_active' => true])->assignRole('Super Admin');
+    Setting::set('privacy_policy_content', 'Our own policy.', 'legal', 'text');
+
+    $this->artisan('site:add-analytics-notice')->assertSuccessful();
+    $this->artisan('site:add-analytics-notice')->assertSuccessful();
+
+    expect(Setting::get('privacy_policy_content'))->toBe("Our own policy.\n\n".AddAnalyticsNotice::NOTICE)->and(LiveChange::count())->toBe(1);
+    $this->get('/privacy-policy')->assertOk()->assertSee('Our own policy.')->assertSee('Google Analytics');
 });
