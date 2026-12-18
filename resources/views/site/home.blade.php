@@ -2,15 +2,15 @@
     use App\Models\Setting;
     use Illuminate\Support\Facades\Storage;
 
-    $heroImage = Setting::get('hero_image') ? Storage::disk('public')->url(Setting::get('hero_image')) : 'https://picsum.photos/seed/acco-hero-main/1920/1280';
-    $aboutImage = Setting::get('about_image') ? Storage::disk('public')->url(Setting::get('about_image')) : 'https://picsum.photos/seed/acco-about-main/1200/1500';
+    $heroImage = Setting::imageUrl('hero_image', 'https://picsum.photos/seed/acco-hero-main/1920/1280');
+    $aboutImage = Setting::imageUrl('about_image', 'https://picsum.photos/seed/acco-about-main/1200/1500');
 @endphp
 
 <x-site-layout :title="Setting::get('hero_heading')" :description="Setting::get('intro_content')">
 
     {{-- ============================== HERO ============================== --}}
     <section class="hero">
-        <div class="hero__media"><img src="{{ $heroImage }}" alt=""></div>
+        <div class="hero__media"><img src="{{ $heroImage }}" alt="{{ Setting::get('site_name') }} – {{ Setting::get('tagline') }}" fetchpriority="high"></div>
         <div class="container hero__content">
             <div class="eyebrow hero__eyebrow" style="color:var(--c-gold-light);">{{ Setting::get('tagline') }}</div>
             <h1 class="hero__title display-1" data-reveal-text>
@@ -102,7 +102,7 @@
                         </div>
                         <div class="row-editorial__media reveal-mask">
                             @if ($service->featuredImageUrl())
-                                <img src="{{ $service->featuredImageUrl() }}" alt="{{ $service->title }}" loading="lazy">
+                                <img src="{{ $service->featuredImageUrl(800) }}" alt="{{ $service->title }}" loading="lazy">
                             @else
                                 <img src="https://picsum.photos/seed/acco-svc-{{ $service->id }}/1200/900" alt="{{ $service->title }}" loading="lazy">
                             @endif
@@ -165,7 +165,7 @@
                                 <div class="proj-card__media-wrap">
                                     <a href="{{ route('projects.show', $project) }}" class="proj-card__media-link" tabindex="-1">
                                         @if ($project->featuredImageUrl())
-                                            <img src="{{ $project->featuredImageUrl() }}" alt="{{ $project->title }}" loading="lazy" class="proj-card__img">
+                                            <img src="{{ $project->featuredImageUrl(800) }}" alt="{{ $project->title }}" loading="lazy" class="proj-card__img">
                                         @else
                                             <img src="https://picsum.photos/seed/acco-proj-{{ $project->id }}/1200/900" alt="{{ $project->title }}" loading="lazy" class="proj-card__img">
                                         @endif
@@ -438,7 +438,7 @@
                         <a href="{{ route('blog.show', $post) }}" class="post-card col-md-4 reveal-up">
                             <div class="post-card__media">
                                 @if ($post->featuredImageUrl())
-                                    <img src="{{ $post->featuredImageUrl() }}" alt="{{ $post->title }}" loading="lazy">
+                                    <img src="{{ $post->featuredImageUrl(800) }}" alt="{{ $post->title }}" loading="lazy">
                                 @else
                                     <img src="https://picsum.photos/seed/acco-blog-{{ $post->id }}/700/440" alt="{{ $post->title }}" loading="lazy">
                                 @endif

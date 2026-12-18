@@ -57,7 +57,7 @@
                         <a href="{{ route('blog.show', $post) }}" class="post-card col-md-4 reveal-up">
                             <div class="post-card__media">
                                 @if ($post->featuredImageUrl())
-                                    <img src="{{ $post->featuredImageUrl() }}" alt="{{ $post->title }}" loading="lazy">
+                                    <img src="{{ $post->featuredImageUrl(800) }}" alt="{{ $post->title }}" loading="lazy">
                                 @else
                                     <img src="https://picsum.photos/seed/acco-blog-{{ $post->id }}/700/440" alt="{{ $post->title }}" loading="lazy">
                                 @endif

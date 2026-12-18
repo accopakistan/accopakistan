@@ -111,7 +111,7 @@
                 <div class="eyebrow reveal-up">{{ __('Gallery') }}</div>
                 <div class="project-gallery reveal-up" style="margin-top:2rem;">
                     @foreach ($service->getMedia('gallery') as $media)
-                        <figure><img src="{{ $media->getUrl() }}" alt="{{ $service->title }}" loading="lazy"></figure>
+                        <figure><img src="{{ \App\Support\LightImage::media($media) }}" alt="{{ $service->title }}" loading="lazy"></figure>
                     @endforeach
                 </div>
             </div>
@@ -133,7 +133,7 @@
                         <a href="{{ route('projects.show', $project) }}" class="project-tile reveal-up">
                             <div class="project-tile__media">
                                 @if ($project->featuredImageUrl())
-                                    <img src="{{ $project->featuredImageUrl() }}" alt="{{ $project->title }}" loading="lazy">
+                                    <img src="{{ $project->featuredImageUrl(800) }}" alt="{{ $project->title }}" loading="lazy">
                                 @else
                                     <img src="https://picsum.photos/seed/acco-proj-{{ $project->id }}/900/1100" alt="{{ $project->title }}" loading="lazy">
                                 @endif
@@ -171,17 +171,7 @@
             </div>
         </section>
 
-        <script type="application/ld+json">
-        {!! json_encode([
-            '@context' => 'https://schema.org',
-            '@type' => 'FAQPage',
-            'mainEntity' => collect($faqs)->map(fn ($faq) => [
-                '@type' => 'Question',
-                'name' => $faq['question'],
-                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $faq['answer']],
-            ])->all(),
-        ]) !!}
-        </script>
+        <script type="application/ld+json">{!! \App\Support\Schema::json(\App\Support\Schema::faqs($faqs)) !!}</script>
     @endif
 
     {{-- CTA --}}

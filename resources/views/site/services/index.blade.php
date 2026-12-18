@@ -27,7 +27,7 @@
                         </div>
                         <div class="row-editorial__media reveal-mask">
                             @if ($service->featuredImageUrl())
-                                <img src="{{ $service->featuredImageUrl() }}" alt="{{ $service->title }}" loading="lazy">
+                                <img src="{{ $service->featuredImageUrl(800) }}" alt="{{ $service->title }}" loading="lazy">
                             @else
                                 <img src="https://picsum.photos/seed/acco-svc-{{ $service->id }}/1200/900" alt="{{ $service->title }}" loading="lazy">
                             @endif

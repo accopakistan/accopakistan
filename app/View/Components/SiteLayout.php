@@ -11,8 +11,8 @@ class SiteLayout extends Component
         public mixed $seoable = null,
         public ?string $title = null,
         public ?string $description = null,
-    ) {
-    }
+        public bool $noindex = false,
+    ) {}
 
     public function render(): View
     {

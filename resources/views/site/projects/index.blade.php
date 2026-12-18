@@ -1,10 +1,10 @@
 <x-site-layout :title="__('Our Projects')" :description="__('Browse ACCO Pakistan\'s portfolio of completed and ongoing architecture, engineering, and construction projects.')">
     <x-page-header
         :eyebrow="__('Our Work')"
-        :title="__('Projects Portfolio')"
+        :title="$activeCategory ? $activeCategory->name . ' ' . __('Projects') : __('Projects Portfolio')"
         subtitle="Commercial towers, hospitals, industrial plants, and residences — delivered across Pakistan."
         :image="\App\Models\Setting::imageUrl('projects_header_image', 'https://picsum.photos/seed/acco-projects-header/1920/900')"
-        :breadcrumbs="[__('Projects') => null]"
+        :breadcrumbs="$activeCategory ? [__('Projects') => route('projects.index'), $activeCategory->name => null] : [__('Projects') => null]"
     />
 
     <section class="section section--portfolio">
@@ -36,7 +36,7 @@
                             <a href="{{ route('projects.show', $project) }}" class="portfolio-card__link">
                                 <div class="portfolio-card__media">
                                     @if ($project->featuredImageUrl())
-                                        <img src="{{ $project->featuredImageUrl() }}" alt="{{ $project->title }}" loading="lazy">
+                                        <img src="{{ $project->featuredImageUrl(800) }}" alt="{{ $project->title }}" loading="lazy">
                                     @else
                                         <img src="https://picsum.photos/seed/acco-proj-{{ $project->id }}/900/1100" alt="{{ $project->title }}" loading="lazy">
                                     @endif
@@ -66,7 +66,7 @@
                                         @endif
                                     </div>
 
-                                    <h3 class="portfolio-card__title">{{ $project->title }}</h3>
+                                    <h2 class="portfolio-card__title">{{ $project->title }}</h2>
 
                                     @if ($project->excerpt)
                                         <p class="portfolio-card__excerpt">{{ Str::limit($project->excerpt, 110) }}</p>

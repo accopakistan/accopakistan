@@ -26,6 +26,7 @@
                         @endforeach
                     </div>
                 @endforeach
+                <script type="application/ld+json">{!! \App\Support\Schema::json(\App\Support\Schema::faqs($faqs->flatten(1))) !!}</script>
             @endif
         </div>
     </section>

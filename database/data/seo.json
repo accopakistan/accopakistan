@@ -1,0 +1,196 @@
+{
+  "project": {
+    "al-kausar-hospital-complete-hospital-design": {
+      "title": "Al Kausar Hospital Design, Mandi Bahauddin",
+      "description": "Complete hospital design by ACCO for Al Kausar Hospital, Mandi Bahauddin: a 14,293 sq. ft., 40-bed healthcare facility planned around efficient departments."
+    },
+    "day-care-hospital-architectural-planning": {
+      "title": "Day Care Hospital Design, Rawalpindi",
+      "description": "Architectural planning by ACCO for Day Care Hospital, Rawalpindi: an 11,620 sq. ft. private hospital with clear zoning and patient and staff circulation."
+    },
+    "doctor-kamran-hospital-architectural-planning": {
+      "title": "Doctor Kamran Hospital Design, Khairpur",
+      "description": "Architectural planning by ACCO for Doctor Kamran Hospital in Khairpur, Sindh: a 19,191 sq. ft. private hospital planned for 65 beds."
+    },
+    "feroza-fatima-jang-ffj-hospital-khanewal": {
+      "title": "Feroza Fatima Jang (FFJ) Hospital, Khanewal",
+      "description": "Feroza Fatima Jang (FFJ) Hospital in Khanewal is a 100-bed welfare hospital of 27,125 sq. ft. designed by ACCO Pakistan. See the project and its details."
+    },
+    "general-hospital-architectural-planning": {
+      "title": "General Hospital Design, Farooka Sargodha",
+      "description": "Architectural planning by ACCO for General Hospital in Farooka, Sargodha: a compact 4,364 sq. ft. private healthcare facility with functional zoning."
+    },
+    "healthcare-hospital-design-architectural-structural-design": {
+      "title": "Private Hospital Design in Sukkur, Sindh",
+      "description": "Architectural and structural design by ACCO for a 14,784 sq. ft. private hospital in Sukkur, Sindh, completed in December 2025."
+    },
+    "muslim-specialty-hospital-architectural-structural-design": {
+      "title": "Muslim Specialty Hospital, Jahanian Khanewal",
+      "description": "Architectural and structural design by ACCO for Muslim Specialty Hospital in Jahanian, Khanewal: a 17,258 sq. ft. private hospital planned for 45 beds."
+    },
+    "samina-khalil-hospital-architectural-structural-design": {
+      "title": "Samina Khalil Hospital Design, Daska Sialkot",
+      "description": "Architectural and structural design by ACCO for Samina Khalil Hospital in Daska, Sialkot: a 23,870 sq. ft. private hospital planned for 60 beds."
+    },
+    "sb-clinic-pharmacy-interior-design": {
+      "title": "SB Clinic & Pharmacy Interior, Wah Cantt",
+      "description": "Pharmacy interior design by ACCO for SB Clinic & Pharmacy in Wah Cantt: a 1,100 sq. ft. space with a clear, functional layout for staff and patients."
+    },
+    "shoukat-ali-memorial-hospital-architectural-structural-design": {
+      "title": "Shoukat Ali Memorial Hospital, Chawinda",
+      "description": "Architectural and structural design by ACCO for Shoukat Ali Memorial Hospital in Chawinda, Sialkot: a 10,080 sq. ft. private hospital for 25 beds."
+    },
+    "tahir-salim-welfare-foundation-hospital-architectural-design": {
+      "title": "Tahir Salim Welfare Hospital, Faisalabad",
+      "description": "Architectural design by ACCO for Tahir Salim Welfare Foundation Hospital in Faisalabad: a 72,529 sq. ft. welfare hospital planned for 200 beds."
+    },
+    "the-modern-childrens-hospital-architectural-structural-design": {
+      "title": "Modern Children's Hospital, Sheikhupura",
+      "description": "Architectural and structural design by ACCO for The Modern Children's Hospital in Sheikhupura: an 11,028 sq. ft. private hospital planned for 35 beds."
+    },
+    "ata-medical-complex-ot-complex-design": {
+      "title": "ATA Medical Complex OT Design, Faisalabad",
+      "description": "Operation theatre complex design by ACCO for ATA Medical Complex, Faisalabad: OT planning, zoning and clinical workflow for a 52,000 sq. ft. facility."
+    },
+    "amna-wazir-hospital-shamkay-bhatiyan-lahore": {
+      "title": "Amna Wazir Hospital, Shamkay Bhatiyan Lahore",
+      "description": "Amna Wazir Hospital in Shamkay Bhatiyan, Lahore: hospital architecture, interior planning and MEP coordination by ACCO, with OPD, emergency and wards."
+    },
+    "chatta-medicare-sargodha": {
+      "title": "Chatta Medicare Hospital Design, Sargodha",
+      "description": "Chatta Medicare, Sargodha: healthcare architecture and interior planning by ACCO, including OPD, emergency, diagnostics, wards and treatment rooms."
+    },
+    "general-hospital-rahim-yar-khan": {
+      "title": "General Hospital Design, Rahim Yar Khan",
+      "description": "General Hospital in Rahim Yar Khan, designed by ACCO: architecture, interiors and MEP coordination for emergency, OPD, wards and operation theatres."
+    },
+    "general-hospital-swat": {
+      "title": "General Hospital Design, Swat",
+      "description": "General Hospital in Swat, Khyber Pakhtunkhwa, designed by ACCO: hospital architecture, interior planning and MEP coordination in one package."
+    },
+    "geopak-hospital-mohlanwal-lahore": {
+      "title": "Geopak Hospital Design, Mohlanwal Lahore",
+      "description": "Geopak Hospital in Mohlanwal, Lahore, designed by ACCO, with planned patient circulation, OPD and emergency zones, wards and operation theatres."
+    },
+    "gynaecological-hospital-sukkur": {
+      "title": "Gynaecological Hospital Design, Sukkur",
+      "description": "Gynaecological Hospital in Sukkur, Sindh, designed by ACCO: hospital architecture and interior planning with wards, diagnostics and operation theatres."
+    },
+    "indus-hospital-new-block-ghotki": {
+      "title": "Indus Hospital New Block Design, Ghotki",
+      "description": "New block of Indus Hospital in Ghotki, Sindh: a hospital expansion designed by ACCO with architecture, interior planning and MEP coordination."
+    },
+    "islam-hospital-pakpattan": {
+      "title": "Islam Hospital Design, Pakpattan",
+      "description": "Islam Hospital in Pakpattan, Punjab, designed by ACCO: medical planning, interiors and MEP coordination for OPD, emergency, wards and theatres."
+    },
+    "new-life-hospital-darogawala-lahore": {
+      "title": "New Life Hospital Design, Darogawala Lahore",
+      "description": "New Life Hospital in Darogawala, Lahore: healthcare architecture by ACCO with OPD, emergency, diagnostics, wards and modern façade design."
+    },
+    "niaz-medicare-hospital-faisalabad": {
+      "title": "Niaz Medicare Hospital Design, Faisalabad",
+      "description": "Niaz Medicare Hospital in Faisalabad, designed by ACCO: space planning, interiors and MEP coordination for wards, diagnostics and operation theatres."
+    },
+    "modern-commercial-plaza-design": {
+      "title": "Commercial Plaza & Shopping Mall Design, Lahore",
+      "description": "An 8 marla commercial plaza and shopping mall design by ACCO in Lahore, planned to make the most of the plot and give shoppers a better experience."
+    },
+    "high-rise-plaza-building-construction": {
+      "title": "High-Rise Commercial Plaza Construction",
+      "description": "A high-rise commercial plaza by ACCO, combining architecture, interior design and planning. See the project and discuss your own building with us."
+    },
+    "gerrys-dnata-office-interior": {
+      "title": "Gerry's dnata Office Interior Design",
+      "description": "Office interior design by ACCO for Gerry's dnata. See the design, then talk to our team about the interior of your own corporate office in Pakistan."
+    },
+    "diyar-homes": {
+      "title": "Diyar Homes: High-Rise Building Design, Lahore",
+      "description": "Diyar Homes is a high-rise building design in Lahore by ACCO, covering architecture, interior design and planning. See the views and project details."
+    },
+    "1-kanal-luxury-villa-dha-phase-5-lahore": {
+      "title": "1 Kanal Luxury Villa in DHA Phase 5 Lahore",
+      "description": "A 1 kanal luxury villa in DHA Phase 5, Lahore: 5 master bedrooms, solid ash woodwork, Spanish tiled baths, a jacuzzi and an imported kitchen."
+    },
+    "luxury-bungalow-dha-phase-6-lahore": {
+      "title": "Luxury Bungalow in DHA Phase 6 Lahore",
+      "description": "A luxury bungalow in DHA Phase 6, Lahore, with 5 bedrooms, 6 baths, drawing room, TV lounge, wooden floors, servant quarters and a terrace."
+    },
+    "luxury-villa-dha-phase-5-lahore": {
+      "title": "3,000 Sq Ft Luxury Villa, DHA Phase 5 Lahore",
+      "description": "A double-storey luxury villa in DHA Phase 5, Lahore: 3,000 sq. ft. covered area, 5 master bedrooms, 2 TV lounges, 2 kitchens and ample parking."
+    },
+    "1-kanal-villa-dha-lahore": {
+      "title": "1 Kanal Villa Design in DHA Lahore",
+      "description": "Design and construction of a 1 kanal villa in DHA Lahore with 5 master bedrooms, 2 kitchens, marble, tile and wood flooring and a green belt."
+    },
+    "modern-house-dha-lahore": {
+      "title": "Modern Double-Storey House in DHA Lahore",
+      "description": "A modern double-storey house in DHA Lahore with 3,000 sq. ft. covered area, 5 bedrooms with attached baths, two TV lounges and imported fittings."
+    },
+    "1-kanal-house-dha-phase-6-lahore": {
+      "title": "1 Kanal House Design, DHA Phase 6 Lahore",
+      "description": "A 1 kanal house in DHA Phase 6, Lahore, by ACCO: 5 bedrooms with attached baths on two storeys, Spanish tiles, 2 kitchens and generous parking."
+    },
+    "renovation-bbq-area-dha-phase-1": {
+      "title": "BBQ Area Renovation in DHA Phase 1 Lahore",
+      "description": "Renovation of an outdoor BBQ and dining area in DHA Phase 1, Lahore, by ACCO Pakistan. See the design and ask us about renovating your own space."
+    }
+  },
+  "service": {
+    "architectural-design": {
+      "title": "Architectural Design Services in Pakistan",
+      "description": "Architectural design in Pakistan, from first concept to construction drawings, for commercial, residential and institutional buildings, with in-house engineers."
+    },
+    "structural-mep-engineering": {
+      "title": "Structural & MEP Engineering in Pakistan",
+      "description": "Structural, mechanical, electrical and plumbing engineering in Pakistan, coordinated with the architecture from day one and designed for seismic zones."
+    },
+    "construction-management": {
+      "title": "Construction Management in Pakistan",
+      "description": "Construction management in Pakistan: site supervision, procurement, safety and quality control with one accountable team, design-build or traditional."
+    },
+    "interior-design": {
+      "title": "Interior Design Services in Pakistan",
+      "description": "Interior design for offices, healthcare spaces and homes in Pakistan: materials, lighting and fit-out supervision, coordinated with architecture and MEP."
+    },
+    "project-management": {
+      "title": "Construction Project Management in Pakistan",
+      "description": "Independent project management for construction in Pakistan. We coordinate architects, engineers and contractors on one schedule, budget and risk plan."
+    },
+    "healthcare-facility-design": {
+      "title": "Hospital & Healthcare Design in Pakistan",
+      "description": "Hospital and clinic design in Pakistan, built around clinical workflow, infection control and patient comfort, with specialist MEP for medical gases."
+    },
+    "industrial-manufacturing-facilities": {
+      "title": "Factory & Industrial Building Design Pakistan",
+      "description": "Factory, warehouse and manufacturing facility design in Pakistan, planned around your process, with engineering for heavy loads, safety and expansion."
+    }
+  },
+  "blog_post": {
+    "designing-for-pakistans-climate-passive-cooling-in-modern-architecture": {
+      "title": "Passive Cooling for Pakistan's Climate",
+      "description": "How orientation, shading and cross-ventilation keep buildings in Pakistan comfortable in extreme heat, and how to use them in modern architecture."
+    },
+    "why-design-build-is-changing-commercial-construction-in-pakistan": {
+      "title": "Design-Build Construction in Pakistan Explained",
+      "description": "Design-bid-build leaves a gap between the architect's intent and the contractor's work. See how design-build closes it for commercial projects in Pakistan."
+    },
+    "healthcare-design-trends-patient-centered-hospital-planning": {
+      "title": "Patient-Centered Hospital Design Trends",
+      "description": "Modern hospital design goes beyond clinical efficiency. Read how layout, light and planning reduce patient stress and support recovery."
+    },
+    "structural-engineering-considerations-for-seismic-zones-in-pakistan": {
+      "title": "Seismic Structural Design in Pakistan",
+      "description": "Much of Pakistan lies in active seismic zones. Learn what structural engineers must consider from the concept stage, not as a late compliance check."
+    },
+    "hospital-design-services-meeting-healthcare-and-international-bylaws": {
+      "title": "Hospital Design Guide: WHO, JCI & Local Bylaws",
+      "description": "A guide to hospital design services in Pakistan and the healthcare rules they must meet, from WHO and JCI guidance to local medical bylaws."
+    },
+    "hospital-design-services-in-lahore-crafting-world-class-healthcare-facilities": {
+      "title": "Hospital Design Services in Lahore",
+      "description": "What to expect from hospital design services in Lahore: healthcare architecture, medical planning, engineering and Punjab Healthcare Commission standards."
+    }
+  }
+}

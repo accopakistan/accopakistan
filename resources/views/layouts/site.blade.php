@@ -5,7 +5,12 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <x-seo-meta :seoable="$seoable ?? null" :title="$title ?? null" :description="$description ?? null" />
+        <x-seo-meta :seoable="$seoable ?? null" :title="$title ?? null" :description="$description ?? null" :noindex="$noindex ?? false" />
+
+        @if ($verification = \App\Models\Setting::get('google_site_verification'))
+            <meta name="google-site-verification" content="{{ $verification }}">
+        @endif
+        @include('layouts.partials.favicon')
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,21 +30,7 @@
             <script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', '{{ $gaId }}');</script>
         @endif
 
-        @php
-            $schemaOrgData = [
-                '@context' => 'https://schema.org',
-                '@type' => 'Organization',
-                'name' => \App\Models\Setting::get('site_name', config('app.name')),
-                'url' => url('/'),
-                'logo' => \App\Models\Setting::get('logo_dark', \App\Models\Setting::get('logo')) ? url(\Illuminate\Support\Facades\Storage::disk('public')->url(\App\Models\Setting::get('logo_dark', \App\Models\Setting::get('logo')))) : null,
-                'telephone' => \App\Models\Setting::get('phone'),
-                'email' => \App\Models\Setting::get('email'),
-                'address' => \App\Models\Setting::get('address'),
-            ];
-        @endphp
-        <script type="application/ld+json">
-        {!! json_encode($schemaOrgData, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
-        </script>
+        <script type="application/ld+json">{!! \App\Support\Schema::json(\App\Support\Schema::site()) !!}</script>
     </head>
     <body class="site">
         @if ($gtmId ?? null)

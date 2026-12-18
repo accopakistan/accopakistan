@@ -1,4 +1,4 @@
-<x-site-layout :title="__('Page Not Available')">
+<x-site-layout :title="__('Page Not Available')" :noindex="true">
     <div class="position-relative overflow-hidden min-vh-75 d-flex align-items-center justify-content-center" 
          style="background: radial-gradient(circle at 50% 50%, rgba(12, 42, 77, 0.04) 0%, transparent 70%); display: flex; align-items: center; justify-content: center; padding: 6rem 0;">
         

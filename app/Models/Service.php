@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\LightImage;
 use App\Traits\HasActivityLog;
 use App\Traits\HasSeo;
 use Illuminate\Database\Eloquent\Builder;
@@ -52,9 +53,9 @@ class Service extends Model implements HasMedia
         return $query->where('status', 'published');
     }
 
-    public function featuredImageUrl(): ?string
+    public function featuredImageUrl(int $width = LightImage::LARGE): ?string
     {
-        return $this->getFirstMediaUrl('featured_image') ?: null;
+        return LightImage::media($this->getFirstMedia('featured_image'), $width);
     }
 
     public function getRouteKeyName(): string

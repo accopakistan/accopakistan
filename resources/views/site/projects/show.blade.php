@@ -27,26 +27,26 @@
                 </div>
 
                 @if ($project->scope)
-                    <h3 class="heading-sm reveal-up" style="margin-top:2.5rem;">{{ __('Scope of Work') }}</h3>
+                    <h2 class="heading-sm reveal-up" style="margin-top:2.5rem;">{{ __('Scope of Work') }}</h2>
                     <p class="text-muted reveal-up" style="margin-top:0.75rem;">{{ $project->scope }}</p>
                 @endif
 
                 @if ($project->features)
-                    <h3 class="heading-sm reveal-up" style="margin-top:2rem;">{{ __('Key Features') }}</h3>
+                    <h2 class="heading-sm reveal-up" style="margin-top:2rem;">{{ __('Key Features') }}</h2>
                     <p class="text-muted reveal-up" style="margin-top:0.75rem;">{{ $project->features }}</p>
                 @endif
 
                 @if ($project->getMedia('gallery')->isNotEmpty())
-                    <h3 class="heading-sm reveal-up" style="margin-top:2.5rem;">{{ __('Gallery') }}</h3>
+                    <h2 class="heading-sm reveal-up" style="margin-top:2.5rem;">{{ __('Gallery') }}</h2>
                     <div class="project-gallery reveal-up">
                         @foreach ($project->getMedia('gallery') as $media)
-                            <figure><img src="{{ $media->getUrl() }}" alt="{{ $project->title }}" loading="lazy"></figure>
+                            <figure><img src="{{ \App\Support\LightImage::media($media) }}" alt="{{ $project->title }} – {{ __('view') }} {{ $loop->iteration + 1 }}" loading="lazy"></figure>
                         @endforeach
                     </div>
                 @endif
 
                 @if (!empty($project->milestones))
-                    <h3 class="heading-sm reveal-up" style="margin-top:2.5rem;">{{ __('Project Timeline') }}</h3>
+                    <h2 class="heading-sm reveal-up" style="margin-top:2.5rem;">{{ __('Project Timeline') }}</h2>
                     <div class="timeline reveal-up" style="margin-top:1.5rem;">
                         @foreach ($project->milestones as $milestone)
                             <div class="timeline__item">
@@ -59,10 +59,10 @@
             </div>
 
             <aside class="project-facts reveal-up">
-                <h3 class="heading-sm" style="margin-bottom:1rem;">{{ __('Project Details') }}</h3>
+                <h2 class="heading-sm" style="margin-bottom:1rem;">{{ __('Project Details') }}</h2>
                 <dl style="margin:0;">
                     @if ($project->category)
-                        <div class="fact-row"><dt>{{ __('Category') }}</dt><dd>{{ $project->category->name }}</dd></div>
+                        <div class="fact-row"><dt>{{ __('Category') }}</dt><dd><a href="{{ route('projects.index', ['category' => $project->category->slug]) }}">{{ $project->category->name }}</a></dd></div>
                     @endif
                     @if ($project->client)
                         <div class="fact-row"><dt>{{ __('Client') }}</dt><dd>{{ $project->client }}</dd></div>
@@ -82,12 +82,16 @@
                 </dl>
 
                 @if (!empty($project->services_involved))
-                    <h3 class="heading-sm" style="margin:2rem 0 1rem;">{{ __('Services Involved') }}</h3>
+                    <h2 class="heading-sm" style="margin:2rem 0 1rem;">{{ __('Services Involved') }}</h2>
                     <ul style="display:flex;flex-direction:column;gap:0.6rem;">
                         @foreach ($project->services_involved as $service)
                             <li style="font-size:0.9rem;display:flex;align-items:baseline;gap:0.6rem;">
                                 <span style="width:0.35rem;height:0.35rem;border-radius:999px;background:var(--accent);flex-shrink:0;"></span>
-                                {{ $service }}
+                                @if ($slug = $serviceLinks[$service] ?? null)
+                                    <a href="{{ route('services.show', $slug) }}" style="text-decoration:underline;text-underline-offset:0.2em;">{{ $service }}</a>
+                                @else
+                                    {{ $service }}
+                                @endif
                             </li>
                         @endforeach
                     </ul>
@@ -114,7 +118,7 @@
                         <a href="{{ route('projects.show', $related) }}" class="project-tile reveal-up">
                             <div class="project-tile__media">
                                 @if ($related->featuredImageUrl())
-                                    <img src="{{ $related->featuredImageUrl() }}" alt="{{ $related->title }}" loading="lazy">
+                                    <img src="{{ $related->featuredImageUrl(800) }}" alt="{{ $related->title }}" loading="lazy">
                                 @else
                                     <img src="https://picsum.photos/seed/acco-proj-{{ $related->id }}/900/1100" alt="{{ $related->title }}" loading="lazy">
                                 @endif

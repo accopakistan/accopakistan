@@ -8,11 +8,11 @@
 
 <section class="page-hero">
     <div class="page-hero__media">
-        <img src="{{ $image ?: 'https://picsum.photos/seed/acco-page-default/1920/900' }}" alt="" loading="eager">
+        <img src="{{ $image ?: \App\Models\Setting::imageUrl('about_header_image', 'https://picsum.photos/seed/acco-page-default/1920/900') }}" alt="{{ $title }}" loading="eager" fetchpriority="high">
     </div>
     <div class="container page-hero__content">
         @if (!empty($breadcrumbs))
-            <nav class="breadcrumb">
+            <nav class="breadcrumb" aria-label="{{ __('Breadcrumb') }}">
                 <a href="{{ route('home') }}">{{ __('Home') }}</a>
                 @foreach ($breadcrumbs as $label => $url)
                     <span>/</span>
@@ -23,6 +23,7 @@
                     @endif
                 @endforeach
             </nav>
+            <script type="application/ld+json">{!! \App\Support\Schema::json(\App\Support\Schema::breadcrumbs($breadcrumbs)) !!}</script>
         @endif
 
         @if ($eyebrow)

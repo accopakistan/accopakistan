@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
+use App\Support\LightImage;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Storage;
 
 class Setting extends Model
 {
@@ -49,7 +49,7 @@ class Setting extends Model
     {
         $path = static::get($key);
 
-        return $path ? Storage::disk('public')->url($path) : $fallback;
+        return $path ? LightImage::url($path) : $fallback;
     }
 
     public static function set(string $key, mixed $value, string $group = 'general', string $type = 'string'): self
